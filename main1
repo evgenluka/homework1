@@ -1,5 +1,25 @@
 // Евгенидзе Лука Важаевич пи1-1
 
+
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+void inputArray(int array[], int size);
+void printArray(const int array[], int size);
+int findMin(const int array[], int size);
+int findMinIndex(const int array[], int size);
+int findMax(const int array[], int size);
+int findMaxIndex(const int array[], int size);
+long long calculateSum(const int array[], int size);
+double calculateAverage(const int array[], int size);
+void countSigns(const int array[], int size,
+                int *positives, int *negatives, int *zeros);
+void countParity(const int array[], int size,
+                 int *evens, int *odds);
+void printInRange(const int array[], int size, int a, int b);
+void performIndividualTask(const int array[], int size);
+
 // Функция для перестановки элементов
 void rearrange(int arr[], int n) {
     int left = 0;          // Указатель на начало массива
