@@ -1,5 +1,4 @@
-// Евгенидзе Лука Важаевич пи1-1
-
+// Евгенидзе Лука Важаевич ПИ1-1
 
 #include <stdio.h>
 
@@ -8,82 +7,149 @@
 void inputArray(int array[], int size);
 void printArray(const int array[], int size);
 int findMin(const int array[], int size);
-int findMinIndex(const int array[], int size);
 int findMax(const int array[], int size);
-int findMaxIndex(const int array[], int size);
 long long calculateSum(const int array[], int size);
 double calculateAverage(const int array[], int size);
-void countSigns(const int array[], int size,
-                int *positives, int *negatives, int *zeros);
-void countParity(const int array[], int size,
-                 int *evens, int *odds);
-void printInRange(const int array[], int size, int a, int b);
-void performIndividualTask(const int array[], int size);
+void rearrange(int arr[], int n);
 
-// Функция для перестановки элементов
-void rearrange(int arr[], int n) {
-    int left = 0;          // Указатель на начало массива
-    int right = n - 1;     // Указатель на конец массива
+int main(void)
+{
+    int array[MAX_SIZE];
+    int size;
 
-    while (left <= right) {
-        // Двигаем левый указатель, пока там отрицательные числа (они нам подходят)
-        while (left <= right && arr[left] < 0) {
-            left++;
-        }
+    // 1. Ввод размера массива
+    printf("Введите размер массива от 1 до %d: ", MAX_SIZE);
+    if (scanf("%d", &size) != 1 || size < 1 || size > MAX_SIZE)
+    {
+        printf("Ошибка: недопустимый размер массива.\n");
+        return 1;
+    }
 
-        // Двигаем правый указатель, пока там неотрицательные числа (они нам подходят)
-        while (left <= right && arr[right] >= 0) {
-            right--;
-        }
+    // 2. Ввод элементов
+    inputArray(array, size);
 
-        // Если мы нашли неотрицательное слева и отрицательное справа, меняем их
-        if (left < right) {
-            int temp = arr[left];
-            arr[left] = arr[right];
-            arr[right] = temp;
-            
-            // Сдвигаем указатели после обмена
-            left++;
-            right--;
+    // 3. Вывод исходного массива
+    printf("Исходный массив: ");
+    printArray(array, size);
+
+    // 4. Основная статистика
+    printf("Минимальный элемент: %d\n", findMin(array, size));
+    printf("Максимальный элемент: %d\n", findMax(array, size));
+    printf("Сумма элементов: %lld\n", calculateSum(array, size));
+    printf("Среднее арифметическое: %.2f\n", calculateAverage(array, size));
+
+    // 5. Перестановка: отрицательные влево, ноль и положительные вправо
+    rearrange(array, size);
+
+    // 6. Вывод результата
+    printf("Измененный массив: ");
+    printArray(array, size);
+
+    return 0;
+}
+
+// Функция ввода массива
+void inputArray(int array[], int size)
+{
+    printf("Введите %d элементов массива:\n", size);
+    for (int i = 0; i < size; i++)
+    {
+        if (scanf("%d", &array[i]) != 1)
+        {
+            printf("Ошибка ввода элемента!\n");
+            array[i] = 0;
         }
     }
 }
-// Функция для вывода массива
-void printArray(int arr[], int n) {
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
+
+// Функция вывода массива
+void printArray(const int array[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        printf("%d ", array[i]);
     }
     printf("\n");
 }
 
-int main() {
-    int n;
-    int arr[100]; // Задаем максимальный размер массива (например, 100 элементов)
-
-    // 1. Запрашиваем количество элементов
-    scanf("%d", &n);
-
-    // Проверка на дурака (чтобы не ввели отрицательное число или больше 100)
-    if (n < -100 || n > 100) {
-        printf("Ошибка: количество элементов должно быть от -100 до 100.\n");
-        return 1; // Завершаем программу с ошибкой
+// Поиск минимального элемента
+int findMin(const int array[], int size)
+{
+    int min = array[0];
+    for (int i = 1; i < size; i++)
+    {
+        if (array[i] < min)
+        {
+            min = array[i];
+        }
     }
+    return min;
+}
 
-    // 2. Запрашиваем сами элементы
-    for (int i = 0; i < n; i++) {
-        scanf("%d", &arr[i]); // Считываем каждый элемент в массив
+// Поиск максимального элемента
+int findMax(const int array[], int size)
+{
+    int max = array[0];
+    for (int i = 1; i < size; i++)
+    {
+        if (array[i] > max)
+        {
+            max = array[i];
+        }
     }
+    return max;
+}
 
-    // 3. Выводим исходный массив
-    printf("\nИсходный массив: ");
-    printArray(arr, n);
+// Сумма элементов
+long long calculateSum(const int array[], int size)
+{
+    long long sum = 0;
+    for (int i = 0; i < size; i++)
+    {
+        sum += array[i];
+    }
+    return sum;
+}
 
-    // 4. Переставляем элементы
-    rearrange(arr, n);
+// Среднее арифметическое
+double calculateAverage(const int array[], int size)
+{
+    if (size == 0)
+    {
+        return 0.0;
+    }
+    return (double)calculateSum(array, size) / size;
+}
 
-    // 5. Выводим результат
-    printf("Измененный массив: ");
-    printArray(arr, n);
+// Перестановка элементов: отрицательные влево, неотрицательные (включая 0) вправо
+void rearrange(int arr[], int n)
+{
+    int left = 0;          // указатель на начало
+    int right = n - 1;     // указатель на конец
 
-    return 0;
+    while (left <= right)
+    {
+        // двигаем left, пока там отрицательные (они уже на своём месте)
+        while (left <= right && arr[left] < 0)
+        {
+            left++;
+        }
+
+        // двигаем right, пока там неотрицательные (они уже на своём месте)
+        while (left <= right && arr[right] >= 0)
+        {
+            right--;
+        }
+
+        // если слева неотрицательное, а справа отрицательное — меняем местами
+        if (left < right)
+        {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
 }
